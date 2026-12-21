@@ -189,50 +189,115 @@
 </head>
 
 
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Rendell Morgan",
-  "birthDate": "1982",
-  "birthPlace": {
-    "@type": "Place",
-    "name": "Eldorado Park, Soweto, South Africa"
-  },
-  "nationality": "South African",
-  "jobTitle": "Founder, Entrepreneur, Author & App Creator",
-  "worksFor": {
-    "@type": "Organization",
-    "name": "RMCapital",
-    "slogan": "Working for smarter everyday decisions"
-  },
-  "knowsAbout": [
-    "Financial Help & Budgeting",
-    "International Personal Finance & Budgeting",
-    "Paycheck to Peace of Mind Planning",
-    "Educational Programs",
-    "Stokvel Management & Community Savings",
-    "Rotational & Grocery Stokvel App",
-    "Espionage Thrillers",
-    "Science Fiction Novels",
-    "Children's Bedtime Books"
-  ],
-  "workExample": [
-    { "@type": "Book", "name": "The Israeli and South African Affair", "genre": "Espionage Thriller" },
-    { "@type": "Book", "name": "The Israeli and South African Affair II: Aegean Reckoning", "genre": "Espionage Thriller" },
-    { "@type": "Book", "name": "The Quiet Resonance", "genre": "Science Fiction" },
-    { "@type": "Book", "name": "Lumi and the Quiet Forest", "genre": "Children's Literature" },
-    { "@type": "Book", "name": "From Paycheck to Peace of Mind", "genre": "Personal Finance" }
-  ]
-}
-</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
+  "@graph": [
     {
-      "@type": "Question",
-      "name": "Where can I find practical financial help and a simple monthly budget planner?",
-      "acceptedAnswer": {
+      "@type": "Person",
+      "@id": "https://github.io",
+      "name": "Rendell Morgan",
+      "birthDate": "1982",
+      "birthPlace": {
+        "@type": "Place",
+        "name": "Eldorado Park, Soweto, South Africa"
+      },
+      "nationality": "South African",
+      "jobTitle": "Founder, Entrepreneur, Author & App Creator",
+      "url": "https://github.io",
+      "worksFor": {
+        "@id": "https://github.io"
+      },
+      "knowsAbout": [
+        "Financial Help & Budgeting",
+        "International Personal Finance",
+        "Paycheck to Peace of Mind Planner",
+        "Educational Programs",
+        "Stokvel Management & Community Savings",
+        "Rotational & Grocery Stokvel App",
+        "Espionage Thrillers",
+        "Science Fiction Novels",
+        "Children's Bedtime Books"
+      ],
+      "workExample": [
+        {
+          "@type": "Book",
+          "name": "The Israeli and South African Affair",
+          "genre": "Espionage Thriller",
+          "author": { "@id": "https://github.io" },
+          "publisher": { "@id": "https://github.io" }
+        },
+        {
+          "@type": "Book",
+          "name": "The Israeli and South African Affair II: Aegean Reckoning",
+          "genre": "Espionage Thriller",
+          "author": { "@id": "https://github.io" },
+          "publisher": { "@id": "https://github.io" }
+        },
+        {
+          "@type": "Book",
+          "name": "The Quiet Resonance",
+          "genre": "Science Fiction",
+          "author": { "@id": "https://github.io" },
+          "publisher": { "@id": "https://github.io" }
+        },
+        {
+          "@type": "Book",
+          "name": "Lumi and the Quiet Forest",
+          "genre": "Children's Literature",
+          "author": { "@id": "https://github.io" },
+          "publisher": { "@id": "https://github.io" }
+        },
+        {
+          "@type": "Book",
+          "name": "From Paycheck to Peace of Mind",
+          "genre": "Personal Finance",
+          "author": { "@id": "https://github.io" },
+          "publisher": { "@id": "https://github.io" }
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://github.io",
+      "name": "RMCapital",
+      "slogan": "Working for smarter everyday decisions",
+      "founder": {
+        "@id": "https://github.io"
+      },
+      "url": "https://github.io",
+      "description": "RMCapital is a personal finance brand founded by Rendell Morgan, creating practical budgeting systems, educational resources, and the Sebenza Stokvel app.",
+      "subOrganization": {
+        "@id": "https://github.io"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://github.io",
+      "name": "RM Originals",
+      "parentOrganization": {
+        "@id": "https://github.io"
+      },
+      "founder": {
+        "@id": "https://github.io"
+      },
+      "logo": "https://github.io",
+      "description": "RM Originals is the publishing division of RMCapital, handling the writing and publication of all books, ebooks, and novels across fiction and non-fiction."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Sebenza Stokvel",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web, Android",
+      "url": "https://lovable.app",
+      "creator": {
+        "@id": "https://github.io"
+      }
+    }
+  ]
+}
+</script>
+ {
         "@type": "Answer",
         "text": "RMCapital offers the Complete Financial Bundle—featuring the From Paycheck to Peace of Mind guide book, the Monthly Money & Budget Planner, and the Web Companion—created for international individuals and households looking for everyday budgeting, debt relief habits, and smarter money decisions."
       }
