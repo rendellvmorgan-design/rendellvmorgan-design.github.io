@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
 <title>RMCapital — Web Companion | From Paycheck to Peace of Mind</title>
 <style>
   :root {
@@ -289,9 +290,73 @@
     color: var(--muted);
     text-align: center;
   }
+
+  #accessGate {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: linear-gradient(155deg, #091522 0%, #0D1B2A 55%, #16293D 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  #accessGate.hidden { display: none; }
+  .gate-card {
+    background: #FFFFFF;
+    border-radius: 16px;
+    padding: 28px 24px;
+    max-width: 390px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 18px 48px rgba(0,0,0,0.35);
+    border-top: 4px solid #C59B48;
+  }
+  .gate-card h1 {
+    font-size: 20px;
+    color: #0D1B2A;
+    margin-bottom: 6px;
+  }
+  .gate-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    color: #C59B48;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .gate-card p {
+    font-size: 13px;
+    color: #5C6773;
+    margin-bottom: 16px;
+  }
+  .gate-card input {
+    text-align: center;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .gate-err {
+    font-size: 12px;
+    color: #B23A3A;
+    min-height: 18px;
+    margin-bottom: 8px;
+  }
+
 </style>
 </head>
 <body>
+<div id="accessGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="gate-card">
+    <div class="gate-kicker">RMCapital • Bundle Access</div>
+    <h1 id="gateTitle">Enter Your Access Code</h1>
+    <p>This Web Companion is included with your <strong>From Paycheck to Peace of Mind</strong> purchase. Enter your buyer code once to unlock on this device.</p>
+    <input id="gateInput" type="text" placeholder="Access code" autocomplete="off" />
+    <div class="gate-err" id="gateErr"></div>
+    <button class="btn gold" id="gateUnlockBtn" type="button" style="width:100%;padding:12px;">Unlock Web Companion</button>
+  </div>
+</div>
 <header>
   <div class="hdr-inner">
     <div class="brand">
@@ -783,6 +848,32 @@
   });
 
   recalc();
+})();
+</script>
+<script>
+(function() {
+  const UNLOCK_KEY = "rmcapital_unlocked_v1";
+  const gate = document.getElementById("accessGate");
+  const inp = document.getElementById("gateInput");
+  const err = document.getElementById("gateErr");
+  const btn = document.getElementById("gateUnlockBtn");
+  if (localStorage.getItem(UNLOCK_KEY) === "1") {
+    gate.classList.add("hidden");
+    return;
+  }
+  function tryUnlock() {
+    const val = (inp.value || "").trim().toUpperCase();
+    if (btoa(val) === "Uk1DQVBJVEFMLTIwMjY=") {
+      localStorage.setItem(UNLOCK_KEY, "1");
+      gate.classList.add("hidden");
+    } else {
+      err.textContent = "Incorrect access code. Check your purchase note.";
+    }
+  }
+  btn.addEventListener("click", tryUnlock);
+  inp.addEventListener("keydown", function(e) {
+    if (e.key === "Enter") tryUnlock();
+  });
 })();
 </script>
 </body>
